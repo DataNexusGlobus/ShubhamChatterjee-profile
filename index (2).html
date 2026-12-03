@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Chatterjee — AI Engineer & Founder of Orrin</title>
+<meta name="description" content="Final-year CSE student building applied AI systems. Creator of Orrin, an AI voice receptionist. GATE CS/IT 2026 AIR 6709.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Fraunces:ital,wght@1,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070d;--ink:#f3efe8;--mut:#a9a6b8;--v:#ffb86b;--c:#4fd1c5;--a:#f59e6c;--b:#7b8cff;--l:#c4f16d;--glass:rgba(22,20,36,.6);--line:rgba(255,255,255,.12);--panel:rgba(14,13,24,.95);--navbg:#07070dcc}
+body.light{--bg:#f6f2ea;--ink:#17141f;--mut:#5e586b;--v:#e8912d;--c:#0d8f86;--a:#d9652b;--b:#4f5fe0;--l:#5f8f10;--glass:rgba(255,255,255,.68);--line:rgba(30,20,50,.14);--panel:rgba(255,255,255,.97);--navbg:rgba(246,242,234,.88)}
+body[data-mode=sec]{--v:#2ee6a6;--a:#4fd1c5}
+body.light[data-mode=sec]{--v:#0fa575;--a:#0d8f86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(55vw 55vw at 82% 10%,color-mix(in srgb,var(--v) 15%,transparent),transparent 62%),radial-gradient(50vw 50vw at 0% 70%,color-mix(in srgb,var(--b) 16%,transparent),transparent 62%),var(--bg);background-attachment:fixed;transition:background-color .4s,color .4s;color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+main,nav,footer{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.02em}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;backdrop-filter:blur(14px);background:linear-gradient(var(--navbg),transparent);z-index:5}
+nav b{font-family:'Bricolage Grotesque';font-size:1.15rem}
+nav div a{margin-left:26px;color:var(--mut);font-size:.92rem;transition:color .2s}
+nav div a:hover{color:var(--ink)}
+section{padding:120px 5vw 40px;max-width:1180px;margin:auto}
+#hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:48px;align-items:center;padding-top:110px;max-width:1240px}
+.hi{color:var(--c);font-weight:500;margin-bottom:14px}
+h1{font-size:clamp(2.8rem,6.2vw,5.4rem);font-weight:800;line-height:1}
+h1 span{display:block;font-family:Fraunces,serif;font-style:italic;font-weight:600;letter-spacing:-.025em;background:linear-gradient(100deg,var(--v),var(--a),#c58bff,var(--b),var(--v));background-size:200% 100%;animation:sh 8s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+@keyframes sh{to{background-position:-200% 0}}
+.lead{max-width:34em;color:var(--mut);margin:26px 0 34px;font-size:1.1rem}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:99px;font-weight:700;border:1px solid var(--line);background:var(--glass);transition:transform .25s,box-shadow .25s;cursor:pointer;color:var(--ink);font-family:inherit;font-size:.95rem}
+.btn.p{color:#12100a;background:linear-gradient(100deg,var(--v),var(--a));border:0;box-shadow:0 10px 36px -12px var(--v)}
+.btn:hover{transform:translateY(-3px)}
+.photo{perspective:900px;justify-self:center;width:min(100%,360px)}
+.pc{position:relative;transform-style:preserve-3d;transition:transform .15s;border-radius:26px;padding:8px;background:linear-gradient(145deg,var(--v),color-mix(in srgb,var(--b) 40%,transparent) 45%,color-mix(in srgb,var(--c) 60%,transparent));box-shadow:0 50px 100px -40px color-mix(in srgb,var(--v) 70%,transparent)}
+.pc img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:20px;transform:translateZ(30px)}
+.chip{position:absolute;padding:9px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:.8rem;font-weight:700;backdrop-filter:blur(10px);animation:fl 5s ease-in-out infinite}
+.chip.a{left:-28px;bottom:70px;transform:translateZ(70px);color:var(--c)}
+.chip.b{right:-22px;top:46px;transform:translateZ(80px);color:var(--a);animation-delay:-2.5s}
+@keyframes fl{50%{translate:0 -10px}}
+h2{font-size:clamp(2rem,4.5vw,3.4rem);margin-bottom:34px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(16px)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
+.about p{color:var(--mut);margin-bottom:16px}
+.about p b{color:var(--ink);font-weight:500}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.st{padding:24px}
+.st big{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:2.4rem;background:linear-gradient(100deg,var(--c),var(--v));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st small{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{padding:28px;transition:transform .2s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:color-mix(in srgb,var(--v) 60%,transparent)}
+.card h3{font-size:1.4rem;margin-bottom:6px}
+.card .tag{color:var(--a);font-size:.82rem;font-weight:700;margin-bottom:14px;display:block}
+.card p{color:var(--mut);font-size:.96rem}
+.card ul{list-style:none;margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.card li{padding:4px 11px;border-radius:99px;font-size:.78rem;border:1px solid var(--line);color:var(--ink)}
+.card.big{grid-column:1/-1;background:linear-gradient(135deg,color-mix(in srgb,var(--v) 18%,transparent),color-mix(in srgb,var(--c) 8%,transparent)),var(--glass)}
+.card.big h3{font-size:2rem}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.sk div{padding:22px}
+.sk h3{font-size:1rem;color:var(--c);margin-bottom:10px;font-family:Manrope;letter-spacing:0}
+.sk p{color:var(--mut);font-size:.93rem}
+.tl{border-left:2px solid var(--line);padding-left:30px;margin-left:8px}
+.tl article{position:relative;margin-bottom:34px}
+.tl article:before{content:"";position:absolute;left:-39px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--v);box-shadow:0 0 0 5px color-mix(in srgb,var(--v) 20%,transparent)}
+.tl time{color:var(--a);font-size:.85rem;font-weight:700}
+.tl h3{font-size:1.35rem;margin:4px 0 8px}
+.tl p{color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two div{padding:28px}
+.two h3{font-size:1.3rem;margin-bottom:14px}
+.two li{color:var(--mut);margin:0 0 10px 18px;font-size:.95rem}
+.two li b{color:var(--ink);font-weight:500}
+#contact{text-align:center;padding-bottom:110px}
+#contact h2{font-size:clamp(2.4rem,7vw,5rem)}
+#contact p{color:var(--mut);max-width:30em;margin:0 auto 30px}
+footer{text-align:center;color:var(--mut);padding:30px;font-size:.85rem;border-top:1px solid var(--line)}
+/* cursor, theme, modes, showcase */
+#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:60;border-radius:50%}
+#cur{width:8px;height:8px;margin:-4px;background:var(--c)}
+#cur2{width:38px;height:38px;margin:-19px;border:1.5px solid var(--v);transition:width .2s,height .2s,margin .2s,background .2s}
+#cur2.h{width:66px;height:66px;margin:-33px;background:color-mix(in srgb,var(--v) 18%,transparent)}
+@media(pointer:fine){body,a,button,li{cursor:none!important}}
+@media(pointer:coarse){#cur,#cur2{display:none}}
+#tg{margin-left:22px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font-size:1rem;cursor:pointer}
+.mode{display:inline-flex;gap:6px;padding:6px;border-radius:18px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px)}
+.mode button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid transparent;background:none;color:var(--mut);padding:10px 20px;border-radius:13px;font-family:Manrope;cursor:pointer;transition:all .25s;text-align:left}.mode button b{font-size:.95rem}.mode button small{font-size:.7rem;opacity:.8}.mode button:not(.on){animation:nudge 2.6s infinite}@keyframes nudge{50%{border-color:var(--v);color:var(--ink)}}
+.mode button.on{background:linear-gradient(100deg,var(--v),var(--a));color:#12100a}
+.role{font:600 clamp(1.15rem,2.3vw,1.6rem)/1.3 'Bricolage Grotesque';margin-top:18px}
+#work{height:430vh;padding:0;max-width:none}
+.sticky{position:sticky;top:0;height:100vh;max-width:1180px;margin:auto;padding:100px 5vw 30px;display:flex;flex-direction:column;justify-content:center}
+.sw{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:center}
+#pl{list-style:none}
+#pl li{font:800 clamp(1.3rem,2.6vw,2rem)/1.3 'Bricolage Grotesque';opacity:.3;cursor:pointer;padding:10px 0 10px 18px;border-left:3px solid transparent;transition:all .3s}
+#pl li.on{opacity:1;border-color:var(--v);padding-left:26px}
+#pv{position:relative;height:390px}
+.pj{position:absolute;inset:0;padding:34px;opacity:0;transform:translateY(34px) scale(.98);transition:opacity .5s,transform .5s;pointer-events:none;overflow:hidden;border-color:color-mix(in srgb,var(--h) 55%,transparent)}
+.pj.on{opacity:1;transform:none;pointer-events:auto}
+.pj:after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:var(--h);filter:blur(90px);opacity:.4;z-index:-1}
+.pj .tag{background:var(--h);color:#0b0614;padding:3px 13px;border-radius:99px;font-size:.78rem;font-weight:700;display:inline-block}
+.pj h3{font-size:clamp(1.6rem,3.2vw,2.5rem);margin:16px 0 12px}
+.pj p{color:var(--mut);max-width:38em}
+.pj ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pj li{padding:5px 13px;border-radius:99px;border:1px solid var(--h);font-size:.8rem}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:30px}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--v),var(--a),var(--l),var(--c))}
+@media(max-width:860px){.sw{grid-template-columns:1fr}#pl{display:flex;gap:12px;overflow:auto}#pl li{white-space:nowrap;font-size:1rem;border:0;padding:6px 14px;border-radius:99px;border:1px solid var(--line)}#pl li.on{padding-left:14px;background:var(--v);color:#12100a}#pv{height:470px}}
+/* chat */
+#fab{position:fixed;right:22px;bottom:22px;z-index:20;height:58px;padding:0 20px 0 18px;border-radius:99px;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--v),var(--a));color:#12100a;font:700 .95rem Manrope;animation:pu 2.6s infinite;transition:transform .2s}
+#fab:hover{transform:scale(1.06) rotate(-2deg)}
+@keyframes pu{0%{box-shadow:0 12px 36px -8px var(--v),0 0 0 0 color-mix(in srgb,var(--v) 55%,transparent)}100%{box-shadow:0 12px 36px -8px var(--v),0 0 0 22px transparent}}
+#chat{position:fixed;right:22px;bottom:92px;z-index:20;width:min(380px,calc(100vw - 32px));height:min(540px,70vh);display:flex;flex-direction:column;border-radius:22px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(20px);box-shadow:0 30px 80px -20px #000;transform-origin:bottom right;transition:transform .25s,opacity .25s}
+#chat.off{transform:scale(.85) translateY(20px);opacity:0;pointer-events:none}
+#chat header{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:700;display:flex;gap:10px;align-items:center}
+#chat header i{width:9px;height:9px;border-radius:50%;background:#3ddc97;box-shadow:0 0 10px #3ddc97}
+#chat header small{display:block;color:var(--mut);font-weight:400;font-size:.76rem}
+#msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.5;white-space:pre-wrap}
+.m.u{color:#12100a;align-self:flex-end;background:linear-gradient(135deg,var(--v),var(--a))}
+.m.b{align-self:flex-start;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.qs button{font:inherit;font-size:.76rem;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--c);cursor:pointer}
+#cf{display:flex;border-top:1px solid var(--line)}
+#cf input{flex:1;background:none;border:0;color:var(--ink);padding:16px;font:inherit;outline:none}
+#cf button{background:none;border:0;color:var(--c);font-weight:700;padding:0 18px;cursor:pointer;font-family:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+/* v3 extras */
+body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 72%);mask-image:radial-gradient(ellipse at 70% 30%,#000,transparent 72%)}
+.pc:before{content:"";position:absolute;inset:-16px;border:1px dashed var(--line);border-radius:34px;transform:translateZ(-30px)}
+.pc img{height:auto;filter:contrast(1.04) saturate(.92)}
+.lens{margin-bottom:26px}.lb{display:block;font:700 .7rem Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+#fab em{font-style:normal;font-size:.65rem;padding:2px 7px;border-radius:99px;background:#12100a;color:var(--v)}
+#tz{position:fixed;right:22px;bottom:92px;z-index:19;max-width:270px;padding:14px 34px 14px 16px;border-radius:16px 16px 4px 16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 50px -20px #000;font-size:.88rem;line-height:1.4;font-weight:600;opacity:0;transform:translateY(10px);pointer-events:none;transition:all .4s;cursor:pointer}
+#tz.on{opacity:1;transform:none;pointer-events:auto}
+#tz small{display:block;color:var(--mut);font-size:.74rem;font-weight:400;margin-top:3px}
+#tz button{position:absolute;top:4px;right:8px;border:0;background:none;color:var(--mut);font-size:1.15rem;cursor:pointer}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){#hero,.about,.two{grid-template-columns:1fr}.photo{order:-1;width:min(70%,280px)}nav div a:not(:last-child){display:none}h1{font-size:3.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div id="cur"></div><div id="cur2"></div>
+<nav><b>SC.</b><div><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#path">Path</a><a href="#contact">Contact</a><button id="tg" aria-label="Switch light and dark theme">◐</button></div></nav>
+<main>
+<section id="hero">
+  <div>
+    <div class="lens"><span class="lb">Pick a view · switch to see me differently</span><div class="mode" role="group" aria-label="Choose profile view"><button class="on" data-m="ai"><b>AI / ML</b><small>Voice agents · RAG</small></button><button data-m="sec"><b>Security</b><small>VAPT · SOC · Network</small></button></div></div>
+    <h1>Shubham <span>Chatterjee</span></h1>
+    <p class="role" id="role">AI engineer shipping voice agents and RAG systems.</p>
+    <p class="lead" id="lead">I build applied AI systems that do real work: a voice receptionist, RAG pipelines and automation. Founder of Orrin, GATE CS/IT 2026 qualified, final-year CSE at UIT RGPV.</p>
+    <div class="btns"><a class="btn p" href="#work">See my work</a><button class="btn" onclick="openChat()">Ask my AI about me</button><a class="btn" href="#contact">Contact</a></div>
+  </div>
+  <div class="photo"><div class="pc" id="tilt"><img src="photo.jpg" alt="Shubham Chatterjee at his laptop" width="719" height="1080"><span class="chip a" id="ca">GATE AIR 6709</span><span class="chip b" id="cb">Building Orrin</span></div></div>
+</section>
+
+<section id="about">
+  <h2>Shipping AI, not just studying it.</h2>
+  <div class="about">
+    <div>
+      <p>I’m a final-year B.Tech CSE student at <b>UIT, RGPV Bhopal</b> (2027, CGPA 7.42 through 6th semester). I learn by building: I trained CNN and phishing-detection models, then deployed them as web apps.</p>
+      <p>My main project is <b>Orrin</b>, an AI voice receptionist for dental clinics. I owned the full backend: an n8n workflow with an embedded RAG pipeline, wired to Vapi, Cal.com and Twilio.</p>
+      <p>I qualified GATE CS/IT in my 3rd year and JEE Advanced in 2023. Right now I’m looking for AI engineering, ML and automation roles, plus internships.</p>
+    </div>
+    <div class="stats">
+      <div class="st glass"><big data-n="6709">0</big><small>GATE CS/IT 2026 rank (AIR)</small></div>
+      <div class="st glass"><big data-n="3">0</big><small>call flows automated in Orrin</small></div>
+      <div class="st glass"><big data-n="94" data-s="%">0</big><small>phishing detector accuracy</small></div>
+      <div class="st glass"><big data-n="4">0</big><small>NPTEL Elite certificates, 93% avg</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+ <div class="sticky"><h2>Selected work</h2>
+  <div class="sw"><ul id="pl"><li>Orrin</li><li>Image classifier</li><li>DataNexusGlobus</li><li>Security toolkit</li></ul>
+  <div id="pv">
+   <article class="pj glass on" data-c="#a78bfa" style="--h:#a78bfa"><span class="tag">Major project, completed</span><h3>Orrin: AI voice receptionist for dental clinics</h3><p>A Vapi voice agent handles appointment booking, rescheduling and cancellation. I built the complete backend for a 4-member team: an n8n workflow with an embedded RAG pipeline that answers clinic-specific questions, Cal.com scheduling, and Twilio SMS confirmations over REST APIs and webhooks.</p><ul><li>Vapi</li><li>n8n</li><li>RAG</li><li>Cal.com</li><li>Twilio</li><li>Webhooks</li></ul></article>
+   <article class="pj glass" data-c="#5b9dff" style="--h:#5b9dff"><span class="tag">Minor project</span><h3>Neural network image classifier</h3><p>Two CNN models built with AI-assisted development: an MNIST digit recognizer (~98% accuracy) and a 10-class CIFAR-10 classifier (~82.5%), deployed as a Streamlit web app.</p><ul><li>TensorFlow</li><li>Keras</li><li>Streamlit</li><li>CNN</li></ul></article>
+   <article class="pj glass" data-c="#4fd1c5" style="--h:#4fd1c5"><span class="tag">Dashboard</span><h3>DataNexusGlobus: world intel dashboard</h3><p>A React dashboard hosted on Vercel. The Groq LLM API powers market analysis, and Supabase handles authentication and data storage. I directed the AI-assisted build.</p><ul><li>React</li><li>Groq API</li><li>Supabase</li><li>Vercel</li></ul></article>
+   <article class="pj glass" data-c="#ffb86b" style="--h:#ffb86b"><span class="tag">Cybersecurity internship</span><h3>Security toolkit</h3><p>Four tools built at Thiranex: a phishing email detector (~94% test accuracy), a secure login system with bcrypt/Argon2 and SQL-injection protection, a vulnerability scanner for open ports and outdated software, and a password strength analyzer.</p><ul><li>Scikit-learn</li><li>TF-IDF</li><li>Nmap</li><li>Python</li></ul></article>
+  </div></div>
+  <div class="bar"><i id="pb"></i></div>
+ </div>
+</section>
+
+<section id="skills">
+  <h2>Toolbox</h2>
+  <div class="sk">
+    <div class="glass"><h3>AI / ML</h3><p>Python, TensorFlow, Keras, Scikit-learn, OpenCV, CNNs, TF-IDF and NLP feature engineering, model evaluation</p></div>
+    <div class="glass"><h3>LLM & GenAI</h3><p>RAG pipelines, LLM APIs (Groq), conversational voice AI (Vapi), AI-assisted development</p></div>
+    <div class="glass"><h3>Automation & integration</h3><p>n8n, Make.com, REST APIs, webhooks, Cal.com, Twilio</p></div>
+    <div class="glass"><h3>Web & deployment</h3><p>Streamlit, React, Supabase, Vercel, Git and GitHub</p></div>
+    <div class="glass"><h3>Security</h3><p>Nmap, Burp Suite, Metasploit, Hydra, Wireshark, Kali Linux, secure authentication, cryptography</p></div>
+    <div class="glass"><h3>Core CS</h3><p>Data structures and algorithms, DBMS, SQL, C, operating systems, computer networks, HCI</p></div>
+  </div>
+</section>
+
+<section id="path">
+  <h2>Path so far</h2>
+  <div class="tl">
+    <article><time>Aug – Sep 2026</time><h3>Cybersecurity Intern, Thiranex (Remote)</h3><p>Built a phishing detector (~94%), a secure login system, a vulnerability scanner and a password strength analyzer.</p></article>
+    <article><time>2023 – 2027</time><h3>B.Tech CSE, UIT RGPV Bhopal</h3><p>CGPA 7.42 / 10 through 6th semester.</p></article>
+    <article><time>2023</time><h3>JEE Advanced qualified</h3><p>Selected for IIPE Vizag, an IIT Kharagpur-mentored institute.</p></article>
+  </div>
+  <div class="two" style="margin-top:50px">
+    <div class="glass"><h3>Certifications</h3><ul>
+      <li><b>Ethical Hacking</b>, NPTEL IIT Kharagpur, Elite 92%</li>
+      <li><b>Modern Cryptography</b>, NPTEL IIT Kharagpur, Elite 94%</li>
+      <li><b>Human Computer Interaction</b>, NPTEL IIIT Delhi, Elite 99%</li>
+      <li><b>Digital Transformation & Technological Innovation</b>, NPTEL IIT Roorkee, Elite 87%</li>
+      <li>AI in Action Job Simulation, Vista Equity Partners via Forage</li>
+      <li>Inbound Marketing, HubSpot Academy</li></ul></div>
+    <div class="glass"><h3>Achievements</h3><ul>
+      <li><b>GATE CS/IT 2026:</b> qualified in 3rd year of B.Tech, AIR 6709</li>
+      <li><b>JEE Advanced 2023:</b> qualified, selected for IIPE Vizag</li>
+      <li><b>Orrin:</b> shipped a working AI receptionist as a major project</li></ul></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let’s build something.</h2>
+  <p>Open to AI engineering, ML and automation roles and internships. The fastest way to reach me is email.</p>
+  <div class="btns" style="justify-content:center"><a class="btn p" href="mailto:chatterjeeshubham58@gmail.com">chatterjeeshubham58@gmail.com</a><a class="btn" href="https://github.com/shubhamchatterjee-coder" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://linkedin.com/in/shubhamchatterjee-orrin" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+</main>
+<footer>© 2026 Shubham Chatterjee · Indore, India</footer>
+
+<button id="fab" aria-label="Ask me anything about Shubham" onclick="openChat()"><span style="font-size:1.25rem">✦</span>Ask me anything<em>AI</em></button>
+<div id="tz"><button id="tzx" aria-label="Close">×</button>👋 Ask me anything about Shubham<small>Projects · skills · GATE rank · contact</small></div>
+<div id="chat" class="off" role="dialog" aria-label="Ask about Shubham">
+  <header><i></i><div>Ask me anything about Shubham<small>AI assistant · answers from his resume &amp; projects</small></div></header>
+  <div id="msgs"></div>
+  <div class="qs" id="qs"><button>What is Orrin?</button><button>What are his skills?</button><button>His achievements?</button><button>How can I contact him?</button></div>
+  <form id="cf"><input id="ci" placeholder="Ask anything about Shubham…" autocomplete="off"><button>Send</button></form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- 3D background ---------- */
+const scn=(function(){
+  const R=new THREE.WebGLRenderer({canvas:document.getElementById('bg'),antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,100);C.position.z=8;
+  S.add(new THREE.AmbientLight(0xffffff,.5));
+  const L1=new THREE.PointLight(0xffb86b,3.2,40),L2=new THREE.PointLight(0x7b8cff,3.2,40);L1.position.set(-5,4,5);L2.position.set(6,-3,5);S.add(L1,L2);
+  const G=new THREE.Group();S.add(G);G.position.set(2.7,0,-3);
+  const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.6,.46,200,30,2,3),new THREE.MeshStandardMaterial({color:0x2a2650,metalness:.6,roughness:.32}));
+  const wire=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.TorusKnotGeometry(1.68,.52,80,10,2,3)),new THREE.LineBasicMaterial({color:0xffb86b,transparent:true,opacity:.3}));
+  const rm=new THREE.MeshBasicMaterial({color:0x7b8cff,transparent:true,opacity:.5}),rg=new THREE.TorusGeometry(2.9,.012,6,180),r1=new THREE.Mesh(rg,rm),r2=new THREE.Mesh(rg,rm);
+  r1.rotation.x=1.2;r2.rotation.y=1.2;G.add(knot,wire,r1,r2);
+  const geos=[new THREE.IcosahedronGeometry(1,0),new THREE.OctahedronGeometry(1),new THREE.TetrahedronGeometry(1.1),new THREE.BoxGeometry(1.2,1.2,1.2)],P=[0xffb86b,0x7b8cff,0x4fd1c5,0xff8fab],F=[];
+  for(let i=0;i<18;i++){const m=new THREE.LineSegments(new THREE.EdgesGeometry(geos[i%4]),new THREE.LineBasicMaterial({color:P[i%4],transparent:true,opacity:.75})),r=5+Math.random()*9,a=Math.random()*6.28;
+    m.scale.setScalar(.25+Math.random()*.45);m.position.set(Math.cos(a)*r,(Math.random()-.5)*11,Math.sin(a)*r*.5-5);m.userData={r:.004+Math.random()*.015,b:Math.random()*6,y:m.position.y};S.add(m);F.push(m)}
+  const N=900,p=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const r=6+Math.random()*16,t=Math.random()*6.283,u=Math.acos(2*Math.random()-1);p[i*3]=r*Math.sin(u)*Math.cos(t);p[i*3+1]=r*Math.sin(u)*Math.sin(t);p[i*3+2]=r*Math.cos(u)-6}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(p,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.04,color:0x9c98d8,transparent:true,opacity:.6}));S.add(pts);
+  let mx=0,my=0,sy=0,t=0;
+  addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  addEventListener('scroll',()=>sy=scrollY/Math.max(1,document.body.scrollHeight-innerHeight));
+  function rs(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();G.position.x=innerWidth<860?0:2.7}
+  addEventListener('resize',rs);rs();
+  (function loop(){t+=.006;
+    knot.rotation.set(t*.5+my*.6,t*.8+sy*6,0);wire.rotation.copy(knot.rotation);r1.rotation.z=t*.4;r2.rotation.x=t*.3;
+    G.position.y=-sy*3+Math.sin(t*2)*.2;G.rotation.y=mx*.8;
+    F.forEach(m=>{const d=m.userData;m.rotation.x+=d.r*3;m.rotation.y+=d.r*4;m.position.y=d.y+Math.sin(t*2+d.b)*.4-sy*4});
+    pts.rotation.y=t*.1+sy*2;
+    C.position.x+=(mx*1.2-C.position.x)*.04;C.position.y+=(-my*1.2-C.position.y)*.04;C.lookAt(0,0,0);
+    R.render(S,C);requestAnimationFrame(loop)})();
+  return{pal(a){F.forEach((m,i)=>m.material.color.set(a[i%a.length]));rm.color.set(a[1]);L2.color.set(a[1])},light(c){L1.color.set(c);wire.material.color.set(c)}};
+})();
+
+/* ---------- tilt (photo + cards) ---------- */
+function tilt(el,m){el.addEventListener('mousemove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.style.transform=`rotateY(${x*m}deg) rotateX(${-y*m}deg)`});el.addEventListener('mouseleave',()=>el.style.transform='')}
+tilt(document.getElementById('tilt'),18);document.querySelectorAll('.card,.st').forEach(c=>tilt(c,8));
+
+/* ---------- counters ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'',t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString('en-IN')+s;if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(e=>io.observe(e));
+
+/* ---------- AI chatbot: RAG ---------- */
+// 1) Deploy worker.js on Cloudflare (free) and paste its URL here for LLM answers.
+// 2) Leave empty and the bot still works by retrieving answers straight from the knowledge base.
+const WORKER_URL="";
+
+const KB=[
+"Shubham Chatterjee is a final-year B.Tech Computer Science and Engineering student at UIT, RGPV Bhopal (batch 2027), CGPA 7.42/10 through 6th semester. He is based in Indore, Madhya Pradesh, India.",
+"Orrin is an AI voice receptionist for dental clinics and Shubham's major project, completed. He owned the complete backend for a 4-member team, automating 3 call flows: appointment booking, rescheduling and cancellation, using a Vapi voice agent.",
+"Orrin's backend is an n8n orchestration workflow with an embedded RAG pipeline that answers clinic-specific queries. It integrates 3 platforms: Vapi, Cal.com scheduling and Twilio SMS confirmations through REST APIs and webhooks.",
+"Neural Network Image Classifier is a minor project: two CNN models built with AI-assisted development. An MNIST digit recognizer (about 98% accuracy) and a CIFAR-10 classifier over 10 classes (about 82.5% accuracy), deployed as a Streamlit web app.",
+"DataNexusGlobus is a world intelligence dashboard built in React and hosted on Vercel. It uses the Groq LLM API for market analysis and Supabase for authentication and data storage. Shubham directed the AI-assisted build.",
+"Shubham did a Cybersecurity Internship at Thiranex (remote) from August to September 2026. He built a phishing email detection model, a secure login system, a vulnerability scanner and a password strength analyzer.",
+"Phishing email detection: TF-IDF text features plus URL and keyword signals, trained with a Scikit-learn classifier to about 94% test accuracy. Secure login system: bcrypt/Argon2 password hashing, input validation, SQL-injection protection and session handling.",
+"Vulnerability scanner: a Python tool that automates open-port discovery and service-version checks to flag outdated software. Password strength analyzer: scores passwords against complexity rules and suggests stronger alternatives.",
+"AI and ML skills: Python, TensorFlow, Keras, Scikit-learn, OpenCV, CNNs, TF-IDF and NLP feature engineering, model evaluation. LLM and GenAI skills: RAG pipelines, LLM APIs (Groq), conversational voice AI (Vapi), AI-assisted development.",
+"Automation and integration skills: n8n, Make.com, REST APIs, webhooks, Cal.com, Twilio. Web and deployment skills: Streamlit, React, Supabase, Vercel, Git and GitHub.",
+"Core CS skills: data structures and algorithms, DBMS, SQL, C, operating systems, computer networks, human-computer interaction. Security skills: Nmap, Burp Suite, Metasploit, Hydra, John the Ripper, sqlmap, Wireshark, Kali Linux, cryptography fundamentals.",
+"Achievements: Shubham qualified GATE CS/IT 2026 in the 3rd year of his B.Tech with All India Rank 6709. He qualified JEE Advanced 2023 and was selected for IIPE Vizag, an IIT Kharagpur-mentored institute.",
+"Certifications: NPTEL Elite certificates in Ethical Hacking (92%) and Modern Cryptography (94%) from IIT Kharagpur, Human Computer Interaction (99%) from IIIT Delhi, and Digital Transformation and Technological Innovation (87%) from IIT Roorkee. Also the AI in Action Job Simulation (Vista Equity Partners via Forage) and HubSpot Inbound Marketing.",
+"Contact Shubham by email at chatterjeeshubham58@gmail.com. GitHub: github.com/shubhamchatterjee-coder. LinkedIn: linkedin.com/in/shubhamchatterjee-orrin. He is based in Indore, India.",
+"Shubham is looking for entry-level and internship roles in AI engineering, machine learning and AI automation. He also has a cybersecurity profile covering VAPT, SOC, network security and GRC."
+];
+const tok=s=>s.toLowerCase().replace(/[^a-z0-9+#.\s]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['the','and','for','what','who','how','does','his','are','with','about','tell','can','shubham','him','has','have','you'].includes(w));
+const DF={};KB.forEach(c=>new Set(tok(c)).forEach(w=>DF[w]=(DF[w]||0)+1));
+function retrieve(q,k=3){const qt=tok(q);return KB.map(c=>{const ct=tok(c);let s=0;qt.forEach(w=>{const n=ct.filter(x=>x===w||(w.length>4&&x.startsWith(w.slice(0,5)))).length;if(n)s+=(1+Math.log(n))*Math.log(1+KB.length/(DF[w]||1))});return{c,s}}).sort((a,b)=>b.s-a.s).filter(x=>x.s>0).slice(0,k).map(x=>x.c)}
+
+const $=id=>document.getElementById(id),msgs=$('msgs'),hist=[];
+function add(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function openChat(){$('tz').classList.remove('on');const c=$('chat');c.classList.toggle('off');if(!c.classList.contains('off')){if(!msgs.children.length)add('Hi! I’m Shubham’s AI assistant. Ask me anything: his projects, skills, education, certifications or how to contact him.','b');$('ci').focus()}}
+async function ask(q){
+  add(q,'u');const d=add('…','b'),ctx=retrieve(q);
+  if(/^(hi|hello|hey|namaste)\b/i.test(q.trim())){d.textContent='Hello! What would you like to know about Shubham?';return}
+  if(WORKER_URL){
+    try{const r=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,context:ctx,history:hist.slice(-6)})});
+      const j=await r.json();if(!j.answer)throw 0;d.textContent=j.answer;hist.push({role:'user',content:q},{role:'assistant',content:j.answer});return}catch(e){}
+  }
+  d.textContent=ctx.length?ctx.slice(0,2).join('\n\n'):'I only know what’s on Shubham’s resume. Try asking about Orrin, his projects, skills, certifications or contact details.';
+}
+$('cf').addEventListener('submit',e=>{e.preventDefault();const v=$('ci').value.trim();if(!v)return;$('ci').value='';$('qs').style.display='none';ask(v)});
+$('qs').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('qs').style.display='none';ask(e.target.textContent)}});
+
+/* ---------- cursor, theme, hero modes, showcase ---------- */
+{const cu=$('cur'),c2=$('cur2');let cx=0,cy=0,rx=0,ry=0;
+addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;cu.style.transform=`translate(${cx}px,${cy}px)`});
+(function f(){rx+=(cx-rx)*.16;ry+=(cy-ry)*.16;c2.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})();
+document.addEventListener('mouseover',e=>c2.classList.toggle('h',!!e.target.closest('a,button,li,.st,input')))}
+try{if(localStorage.th==='l')document.body.classList.add('light')}catch(e){}
+$('tg').onclick=()=>{const l=document.body.classList.toggle('light');try{localStorage.th=l?'l':'d'}catch(e){}};
+const M={
+ ai:{role:'AI engineer shipping voice agents and RAG systems.',lead:'I build applied AI systems that do real work: a voice receptionist, RAG pipelines and automation. Founder of Orrin, GATE CS/IT 2026 qualified, final-year CSE at UIT RGPV.',a:'GATE AIR 6709',b:'Building Orrin',pal:[0xffb86b,0x7b8cff,0x4fd1c5,0xff8fab],l:0xffb86b},
+ sec:{role:'Security-minded builder: VAPT, SOC and network security.',lead:'I built 4 security tools in a cybersecurity internship, hold NPTEL Elite scores in Ethical Hacking (92%) and Cryptography (94%), and practise on Kali with Nmap, Burp Suite, Hydra and Metasploit.',a:'Ethical Hacking 92%',b:'4 security tools built',pal:[0x2ee6a6,0x4fd1c5,0x7bffd0,0x5b9dff],l:0x2ee6a6}};
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{const m=M[b.dataset.m];document.body.dataset.mode=b.dataset.m;
+ document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('on',x===b));
+ $('role').textContent=m.role;$('lead').textContent=m.lead;$('ca').textContent=m.a;$('cb').textContent=m.b;scn.pal(m.pal);scn.light(m.l)});
+{const sec=$('work'),pj=[...document.querySelectorAll('.pj')],pl=[...document.querySelectorAll('#pl li')],pb=$('pb');let cur=-1;
+function sc(){const p=Math.min(1,Math.max(0,(scrollY-sec.offsetTop)/(sec.offsetHeight-innerHeight))),i=Math.min(pj.length-1,Math.floor(p*pj.length));pb.style.width=p*100+'%';
+ if(i!==cur){cur=i;pj.forEach((e,k)=>e.classList.toggle('on',k===i));pl.forEach((e,k)=>e.classList.toggle('on',k===i));if(document.body.dataset.mode!=='sec')scn.light(pj[i].dataset.c)}}
+addEventListener('scroll',sc);sc();
+pl.forEach((li,k)=>li.onclick=()=>scrollTo({top:sec.offsetTop+(sec.offsetHeight-innerHeight)*(k+.5)/pj.length,behavior:'smooth'}))}
+/* ---------- teaser + reveal ---------- */
+setTimeout(()=>{if($('chat').classList.contains('off'))$('tz').classList.add('on')},2800);
+$('tz').onclick=e=>{if(e.target.id==='tzx')$('tz').classList.remove('on');else openChat()};
+{const r=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');r.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('section h2,.sk>div,.tl article,.two>div,#contact p').forEach(e=>{e.classList.add('rv');r.observe(e)})}
+</script>
+</body>
+</html>
